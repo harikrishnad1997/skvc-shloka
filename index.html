@@ -327,9 +327,9 @@
       </ul>
     </div>
     <div class="phones" aria-label="App screenshots">
-      <div class="device l"><img src="screenshots/01-listen-now.jpg" width="540" height="960" alt="Home, with stotras shown as album covers"></div>
-      <div class="device c"><img src="screenshots/03-synced-lyrics.jpg" width="540" height="960" alt="Synced lyrics in Devanagari, transliteration and English"></div>
-      <div class="device r"><img src="screenshots/02-now-playing.jpg" width="540" height="960" alt="Now Playing for the Viṣṇu Sahasranāma"></div>
+      <div class="device l"><img src="screenshots/01-listen-now.jpg?v=20261207" width="540" height="960" alt="Home, with today's lamp, the verse of the day and where you left off"></div>
+      <div class="device c"><img src="screenshots/06-stotra.jpg?v=20261207" width="540" height="960" alt="A stotra page: cover art, composer, deity and language tags, Play and Learn"></div>
+      <div class="device r"><img src="screenshots/02-now-playing.jpg?v=20261207" width="540" height="960" alt="Now Playing for the Viṣṇu Sahasranāma"></div>
     </div>
   </div>
 </header>
@@ -393,7 +393,7 @@
     </div>
 
     <div class="chapter reveal" style="--glow:#fde9c4;--c:#a76b00">
-      <div class="media"><div class="device"><img loading="lazy" src="screenshots/03-synced-lyrics.jpg" width="540" height="960" alt="Synced lyrics with the current verse highlighted"></div></div>
+      <div class="media"><div class="device"><img loading="lazy" src="screenshots/03-synced-lyrics.jpg?v=20261207" width="540" height="960" alt="Synced lyrics with the current verse highlighted"></div></div>
       <div>
         <span class="tag"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>Synced lyrics</span>
         <h3>The verse being chanted is always the bright one.</h3>
@@ -408,7 +408,7 @@
     </div>
 
     <div class="chapter flip reveal" style="--glow:#eadcfb;--c:#6a33b0">
-      <div class="media"><div class="device"><img loading="lazy" src="screenshots/05-learning-modes.jpg" width="540" height="960" alt="Learning modes menu"></div></div>
+      <div class="media"><div class="device"><img loading="lazy" src="screenshots/05-learning-modes.jpg?v=20261207" width="540" height="960" alt="Learning modes menu"></div></div>
       <div>
         <span class="tag"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg></span>Learning modes</span>
         <h3>Hear it, then say it back.</h3>
@@ -424,8 +424,8 @@
 
     <div class="chapter reveal" style="--glow:#ffe1cc;--c:#b0521a">
       <div class="media"><div class="duo">
-        <div class="device"><img loading="lazy" src="screenshots/04-kannada-script.jpg" width="540" height="960" alt="Lyrics shown in Kannada script"></div>
-        <div class="device"><img loading="lazy" src="screenshots/07-search.jpg" width="540" height="960" alt="Search that ignores diacritics"></div>
+        <div class="device"><img loading="lazy" src="screenshots/04-kannada-script.jpg?v=20261207" width="540" height="960" alt="Lyrics shown in Kannada script"></div>
+        <div class="device"><img loading="lazy" src="screenshots/07-search.jpg?v=20261207" width="540" height="960" alt="Search that ignores diacritics"></div>
       </div></div>
       <div>
         <span class="tag"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>Your script</span>
@@ -688,7 +688,7 @@
   // --- library ---
   var lib = JSON.parse(document.getElementById('lib-data').textContent);
   document.getElementById('lib').innerHTML = lib.map(function(s, i){
-    return '<figure class="album reveal'+(i === 0 ? ' big' : '')+'"><div class="art"><img loading="lazy" src="artwork/'+s.id+'.jpg" alt="'+esc(s.art)+'" style="object-position:50% '+Math.round(s.focus*100)+'%"></div>'+
+    return '<figure class="album reveal'+(i === 0 ? ' big' : '')+'"><div class="art"><img loading="lazy" src="artwork/'+s.id+'.jpg?v=20261207" alt="'+esc(s.art)+'" style="object-position:50% '+Math.round(s.focus*100)+'%"></div>'+
       '<figcaption><b>'+esc(s.title)+'</b><span class="dv" lang="sa">'+esc(s.sa)+'</span><span class="m">'+esc(s.subtitle)+' · '+s.verses+' verse'+(s.verses === 1 ? '' : 's')+'</span></figcaption></figure>';
   }).join('');
 
@@ -699,7 +699,7 @@
   ];
   var strip = document.getElementById('strip');
   strip.innerHTML = shots.map(function(s, i){
-    return '<figure><button type="button" data-i="'+i+'" aria-label="Enlarge: '+s[1]+'"><img loading="lazy" src="screenshots/'+s[0]+'.jpg" width="540" height="960" alt="'+s[1]+'"></button><figcaption>'+String(i+1).padStart(2,'0')+' · '+s[1]+'</figcaption></figure>';
+    return '<figure><button type="button" data-i="'+i+'" aria-label="Enlarge: '+s[1]+'"><img loading="lazy" src="screenshots/'+s[0]+'.jpg?v=20261207" width="540" height="960" alt="'+s[1]+'"></button><figcaption>'+String(i+1).padStart(2,'0')+' · '+s[1]+'</figcaption></figure>';
   }).join('');
   document.querySelectorAll('.arrows button').forEach(function(b){
     b.addEventListener('click', function(){ strip.scrollBy({left: +b.dataset.dir * strip.clientWidth * .8, behavior: reduced ? 'auto' : 'smooth'}); });
@@ -707,7 +707,7 @@
   var lb = document.getElementById('lightbox'), sc = 0;
   function show(i){
     sc = (i + shots.length) % shots.length;
-    document.getElementById('lbImg').src = 'screenshots/' + shots[sc][0] + '.jpg';
+    document.getElementById('lbImg').src = 'screenshots/' + shots[sc][0] + '.jpg?v=20261207';
     document.getElementById('lbImg').alt = shots[sc][1];
     document.getElementById('lbCap').textContent = String(sc+1).padStart(2,'0') + ' · ' + shots[sc][1] + '  (' + (sc+1) + ' of ' + shots.length + ')';
   }
