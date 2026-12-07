@@ -8,7 +8,7 @@ Public site for **SKVC Shloka**, an iPhone and Android app for learning Sanskrit
 
 - `index.html`: the landing page, including a live synced-lyrics player for Madhurāṣṭakam
 - `privacy.html`: the app's privacy policy (the URL to give App Store Connect and Play Console)
-- `screenshots/`: app screenshots (iPhone, Dec 7, 2026; 01, 02, 04, 06, 08 replaced and 09 Temple added that day — 03, 05, 07 are the older Play Store shots)
+- `screenshots/`: app screenshots (iPhone, Dec 7, 2026; 01, 02, 04, 06, 08 replaced and 09 Temple added that day — 03 and 05 are the older Play Store shots)
 - `artwork/`: stotra covers (public-domain Ravi Varma paintings; Śānti Mantras cover CC BY-SA 3.0, S. P. Krishnamurthy; Bhagavad Gītā cover c. 1830, public domain; Rāghavendra cover, public domain; Veṅkaṭeśa cover, traditional devotional print supplied by the temple; Prīṇayāmo Vāsudevam cover, Venugopal Khatavkar, supplied by the owner)
 - `audio/madhurashtakam.m4a`: chant generated with Vāgdhenu (Apache-2.0)
 - `og.jpg`: social preview image
