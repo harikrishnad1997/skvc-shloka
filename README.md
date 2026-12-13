@@ -1,16 +1,18 @@
 # SKVC Shloka
 
-Public site for **SKVC Shloka**, an iPhone and Android app for learning Sanskrit stotras with chanted audio, synced Devanagari / IAST / English lyrics, repeat-after-me learning modes, follow-my-chanting and an optional account that syncs progress across devices. The library has 54 stotras and bhajanes (3,284 verses), plus a Temple tab for SKV Chicago, a daily lamp with streak, and browsing by artist, deity and language. The app's source is private; this repo holds only the website.
+Public site for **SKVC Shloka**, an iPhone and Android app for learning Sanskrit stotras, Kannada bhajanes and Veda mantras with chanted audio, synced lyrics in eight Indian scripts plus IAST and English, repeat-after-me learning modes, follow-my-chanting and an optional account that syncs progress across devices. The library has 127 entries — 46 stotras, 64 bhajanes and 17 Veda mantras (4,010 verses), 72 of them with chant — plus a Temple tab for SKV Chicago, a daily lamp with streak, and browsing by artist, deity and language. The app's source is private; this repo holds only the website.
 
 **Site:** https://harikrishnad1997.github.io/skvc-shloka/ · **Privacy policy:** https://harikrishnad1997.github.io/skvc-shloka/privacy.html
 
 ## What's here
 
-- `index.html`: the landing page, including a live synced-lyrics player for Madhurāṣṭakam and a rolling library strip of all 54 covers
+- `index.html`: the landing page, including a live synced-lyrics player with two examples (Śrī Veṅkaṭeśa Stotram and Bēga Bāro) and a rolling library strip of all 127 covers
 - `privacy.html`: the app's privacy policy (the URL to give App Store Connect and Play Console)
 - `screenshots/`: app screenshots (iPhone, Dec 7, 2026; 01, 02, 04, 06, 08 replaced and 09 Temple added that day — 03 and 05 are the older Play Store shots)
-- `artwork/`: all 54 stotra covers (public-domain and openly licensed paintings, prints and photographs; see the app's `artwork.credits` for each cover's artist and licence)
-- `audio/madhurashtakam.m4a`: chant generated with Vāgdhenu (Apache-2.0)
+- `artwork/`: all 127 entry covers (stotra and bhajane covers are public-domain and openly licensed paintings, prints and photographs; the 17 Veda covers are AI-generated in one matching template — see the app's `artwork.credits` for each cover's artist and licence)
+- `audio/venkatesha-stotram.m4a`: temple recording, the same chant that ships in the app
+- `audio/bega-baro.m4a`: Kannada bhajane recording, the same recording that ships in the app
+- `audio/madhurashtakam.m4a`: earlier demo chant, generated with Vāgdhenu (Apache-2.0)
 - `og.jpg`: social preview image
 
 Static HTML, no build step. Preview locally with `python3 -m http.server` and open http://localhost:8000.
