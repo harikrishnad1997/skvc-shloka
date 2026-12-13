@@ -290,15 +290,19 @@
   footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px}
   footer .legal{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:4px;font-size:.84rem;color:rgba(255,255,255,.5)}
 
+  /* video tutorials: rolling strip, like the library */
   .tutorials{margin-top:88px}
   .tut-title{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
-  .tut-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start}
-  .tut{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .tut-controls{display:flex;justify-content:flex-end;margin:-28px 0 14px}
+  .tut-controls .arrows button{background:#fff;border-color:var(--line);color:var(--plum)}
+  .tut-controls .arrows button:hover{background:var(--soft)}
+  .tut-strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 22px;margin:0 -24px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tut{margin:0;flex:0 0 clamp(215px,62vw,245px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
   .tut video{display:block;width:100%;height:auto;aspect-ratio:720/1752;background:#f9f5ee}
   .tut figcaption{padding:12px 14px 14px;font-size:.86rem;color:var(--muted);line-height:1.4}
   .tut figcaption b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:2px}
-  @media (max-width:1000px){.tut-grid{grid-template-columns:repeat(3,1fr)}}
-  @media (max-width:640px){.tut-grid{grid-template-columns:1fr 1fr;gap:12px}.tutorials{margin-top:64px}}
+  .tut-note{margin:0;color:var(--muted);font-size:.9rem}
+  @media (max-width:640px){.tutorials{margin-top:64px}}
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.strip button,.more .card,.verse,.player .cover{transition:none}}
@@ -409,28 +413,35 @@
         <h3 class="tut-title">See the app in a minute or two</h3>
         <p class="sub">Short, silent walkthroughs recorded on an iPhone, with captions. The Android app works the same way.</p>
       </div>
-      <div class="tut-grid">
-        <figure class="tut reveal">
+      <div class="tut-controls">
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Scroll video tutorials left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Scroll video tutorials right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="tut-strip" id="tut-strip" role="region" aria-label="Video tutorials">
+        <figure class="tut">
           <video controls muted playsinline preload="none" poster="videos/01-getting-around.jpg" width="720" height="1752"><source src="videos/01-getting-around.mp4" type="video/mp4"></video>
           <figcaption><b>Getting around</b><span>Home, Library, Search and the mini player · 54 s</span></figcaption>
         </figure>
-        <figure class="tut reveal">
+        <figure class="tut">
           <video controls muted playsinline preload="none" poster="videos/02-now-playing.jpg" width="720" height="1752"><source src="videos/02-now-playing.mp4" type="video/mp4"></video>
           <figcaption><b>Now Playing and lyrics</b><span>Synced verses, tapping to jump, and scripts · 49 s</span></figcaption>
         </figure>
-        <figure class="tut reveal">
+        <figure class="tut">
           <video controls muted playsinline preload="none" poster="videos/03-learning-modes.jpg" width="720" height="1752"><source src="videos/03-learning-modes.mp4" type="video/mp4"></video>
           <figcaption><b>Learning modes</b><span>Your turn, repeat each verse, loop and speed · 64 s</span></figcaption>
         </figure>
-        <figure class="tut reveal">
+        <figure class="tut">
           <video controls muted playsinline preload="none" poster="videos/04-reading.jpg" width="720" height="1752"><source src="videos/04-reading.mp4" type="video/mp4"></video>
           <figcaption><b>Reading</b><span>Sections, text size, marking verses learned · 74 s</span></figcaption>
         </figure>
-        <figure class="tut reveal">
+        <figure class="tut">
           <video controls muted playsinline preload="none" poster="videos/08-temple.jpg" width="720" height="1752"><source src="videos/08-temple.mp4" type="video/mp4"></video>
           <figcaption><b>Temple tab</b><span>Panchanga, events, reminders and the calendar · 49 s</span></figcaption>
         </figure>
       </div>
+      <p class="tut-note">It rolls on its own — drag, swipe, or use the arrows to browse. It pauses while you watch.</p>
     </div>
   </div>
 </section>
@@ -775,6 +786,64 @@
     if (/^[A-Z_]+$/.test(a.getAttribute('href'))) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.querySelector('small').textContent += ' (link coming soon)'; }
   });
 
+  // --- video tutorials: rolling strip ---
+  var tutStrip = document.getElementById('tut-strip');
+  if (tutStrip) {
+    var tutVideos = tutStrip.querySelectorAll('video');
+    var tutTimer = null, tutResumeTimer = null;
+    var tutVisible = !('IntersectionObserver' in window), tutHover = false, tutFocus = false;
+    function tutPlaying(){
+      for (var i = 0; i < tutVideos.length; i++) if (!tutVideos[i].paused && !tutVideos[i].ended) return true;
+      return false;
+    }
+    function tutCanRoll(){ return !reduced && tutVisible && !tutHover && !tutFocus && !document.hidden && !tutPlaying(); }
+    function tutStep(){ var c = tutStrip.querySelector('.tut'); return c ? c.getBoundingClientRect().width + 18 : 263; }
+    function tutRoll(){
+      if (!tutCanRoll()) return;
+      if (tutStrip.scrollLeft + tutStrip.clientWidth >= tutStrip.scrollWidth - 4) {
+        tutStrip.scrollTo({left: 0, behavior: 'smooth'});
+      } else {
+        tutStrip.scrollBy({left: tutStep(), behavior: 'smooth'});
+      }
+    }
+    function tutStart(){ if (!tutTimer && tutCanRoll()) tutTimer = setInterval(tutRoll, 4000); }
+    function tutStop(){ if (tutTimer) { clearInterval(tutTimer); tutTimer = null; } }
+    function tutSync(){ if (tutCanRoll()) tutStart(); else tutStop(); }
+    function tutPauseThenResume(){
+      tutStop();
+      clearTimeout(tutResumeTimer);
+      tutResumeTimer = setTimeout(tutStart, 8000);
+    }
+    tutStrip.addEventListener('pointerenter', function(){ tutHover = true; tutStop(); });
+    tutStrip.addEventListener('pointerleave', function(){ tutHover = false; tutStart(); });
+    tutStrip.addEventListener('focusin', function(){ tutFocus = true; tutStop(); });
+    tutStrip.addEventListener('focusout', function(e){
+      if (!tutStrip.contains(e.relatedTarget)) { tutFocus = false; tutStart(); }
+    });
+    tutStrip.addEventListener('pointerdown', tutPauseThenResume);
+    document.querySelectorAll('.tut-controls .arrows button').forEach(function(b){
+      b.addEventListener('click', function(){
+        tutPauseThenResume();
+        tutStrip.scrollBy({left: +b.dataset.dir * tutStrip.clientWidth * .8, behavior: reduced ? 'auto' : 'smooth'});
+      });
+    });
+    tutVideos.forEach(function(v){
+      v.addEventListener('play', function(){
+        tutVideos.forEach(function(o){ if (o !== v && !o.paused) o.pause(); });
+        tutStop();
+      });
+      v.addEventListener('ended', function(){ tutFocus = false; tutPauseThenResume(); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){
+        tutVisible = es[0].isIntersecting;
+        tutSync();
+      }, {threshold: .2}).observe(tutStrip);
+    }
+    document.addEventListener('visibilitychange', tutSync);
+    tutStart();
+  }
+
   // --- library: rolling strip ---
   var lib = JSON.parse(document.getElementById('lib-data').textContent);
   var libStrip = document.getElementById('lib');
@@ -821,7 +890,7 @@
   strip.innerHTML = shots.map(function(s, i){
     return '<figure><button type="button" data-i="'+i+'" aria-label="Enlarge: '+s[1]+'"><img loading="lazy" src="screenshots/'+s[0]+'.jpg?v=20261207" width="540" height="960" alt="'+s[1]+'"></button><figcaption>'+String(i+1).padStart(2,'0')+' · '+s[1]+'</figcaption></figure>';
   }).join('');
-  document.querySelectorAll('.arrows button').forEach(function(b){
+  document.querySelectorAll('.gallery-head .arrows button').forEach(function(b){
     b.addEventListener('click', function(){ strip.scrollBy({left: +b.dataset.dir * strip.clientWidth * .8, behavior: reduced ? 'auto' : 'smooth'}); });
   });
   var lb = document.getElementById('lightbox'), sc = 0;
