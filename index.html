@@ -290,6 +290,15 @@
   footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px}
   footer .legal{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:4px;font-size:.84rem;color:rgba(255,255,255,.5)}
 
+  .tutorials{margin-top:88px}
+  .tut-title{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+  .tut-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start}
+  .tut{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .tut video{display:block;width:100%;height:auto;aspect-ratio:720/1752;background:#f9f5ee}
+  .tut figcaption{padding:12px 14px 14px;font-size:.86rem;color:var(--muted);line-height:1.4}
+  .tut figcaption b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:2px}
+  @media (max-width:1000px){.tut-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){.tut-grid{grid-template-columns:1fr 1fr;gap:12px}.tutorials{margin-top:64px}}
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.strip button,.more .card,.verse,.player .cover{transition:none}}
@@ -393,6 +402,36 @@
       <div class="lyrics" id="lyrics" aria-live="off"></div>
     </div>
     <p class="demo-note" id="demo-note">A temple recording — the same chant that ships in the app.</p>
+
+    <div class="tutorials" id="tutorials">
+      <div class="center reveal">
+        <p class="eyebrow">Video tutorials</p>
+        <h3 class="tut-title">See the app in a minute or two</h3>
+        <p class="sub">Short, silent walkthroughs recorded on an iPhone, with captions. The Android app works the same way.</p>
+      </div>
+      <div class="tut-grid">
+        <figure class="tut reveal">
+          <video controls muted playsinline preload="none" poster="videos/01-getting-around.jpg" width="720" height="1752"><source src="videos/01-getting-around.mp4" type="video/mp4"></video>
+          <figcaption><b>Getting around</b><span>Home, Library, Search and the mini player · 54 s</span></figcaption>
+        </figure>
+        <figure class="tut reveal">
+          <video controls muted playsinline preload="none" poster="videos/02-now-playing.jpg" width="720" height="1752"><source src="videos/02-now-playing.mp4" type="video/mp4"></video>
+          <figcaption><b>Now Playing and lyrics</b><span>Synced verses, tapping to jump, and scripts · 49 s</span></figcaption>
+        </figure>
+        <figure class="tut reveal">
+          <video controls muted playsinline preload="none" poster="videos/03-learning-modes.jpg" width="720" height="1752"><source src="videos/03-learning-modes.mp4" type="video/mp4"></video>
+          <figcaption><b>Learning modes</b><span>Your turn, repeat each verse, loop and speed · 64 s</span></figcaption>
+        </figure>
+        <figure class="tut reveal">
+          <video controls muted playsinline preload="none" poster="videos/04-reading.jpg" width="720" height="1752"><source src="videos/04-reading.mp4" type="video/mp4"></video>
+          <figcaption><b>Reading</b><span>Sections, text size, marking verses learned · 74 s</span></figcaption>
+        </figure>
+        <figure class="tut reveal">
+          <video controls muted playsinline preload="none" poster="videos/08-temple.jpg" width="720" height="1752"><source src="videos/08-temple.mp4" type="video/mp4"></video>
+          <figcaption><b>Temple tab</b><span>Panchanga, events, reminders and the calendar · 49 s</span></figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
