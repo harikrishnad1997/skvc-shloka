@@ -1,6 +1,6 @@
 # SKVC Shloka
 
-Public site for **SKVC Shloka**, an iPhone and Android app for learning Sanskrit stotras, Kannada bhajanes and Veda mantras with chanted audio, synced lyrics in eight Indian scripts plus IAST and English, repeat-after-me learning modes, follow-my-chanting and an optional account that syncs progress across devices. The library has 127 entries — 46 stotras, 64 bhajanes and 17 Veda mantras (4,010 verses), 72 of them with chant — plus a Temple tab for SKV Chicago, a daily lamp with streak, and browsing by artist, deity and language. The app's source is private; this repo holds only the website.
+Public site for **SKVC Shloka**, an iPhone and Android app for learning Sanskrit stotras, Kannada bhajanes and Veda mantras with chanted audio, synced lyrics in eight Indian scripts plus IAST and English, repeat-after-me learning modes, follow-my-chanting and an optional account that syncs progress across devices. The library has 127 entries — 46 stotras, 64 bhajanes and 17 Veda mantras (4,010 verses), 75 of them with chant — plus a Temple tab for SKV Chicago, a daily lamp with streak, and browsing by artist, deity and language. The app's source is private; this repo holds only the website.
 
 **Site:** https://harikrishnad1997.github.io/skvc-shloka/ · **Privacy policy:** https://harikrishnad1997.github.io/skvc-shloka/privacy.html
 
